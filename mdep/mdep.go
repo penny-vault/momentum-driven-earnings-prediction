@@ -38,9 +38,9 @@ var description string
 // that exits to a safe-haven asset when market sentiment goes negative.
 type MomentumDrivenEarningsPrediction struct {
 	NumHoldings int               `pvbt:"num-holdings" desc:"Maximum number of stocks to hold" default:"50"`
-	Indicator   string            `pvbt:"indicator" desc:"Risk-on/off indicator: None or Momentum" default:"None"`
+	Indicator   string            `pvbt:"indicator" desc:"Risk-on/off indicator: None or Momentum" default:"None" choices:"None|Momentum"`
 	OutTicker   universe.Universe `pvbt:"out-ticker" desc:"Safe-haven asset when sentiment is negative" default:"VUSTX"`
-	Period      string            `pvbt:"period" desc:"Rebalancing frequency: Weekly or Monthly" default:"Weekly"`
+	Period      string            `pvbt:"period" desc:"Rebalancing frequency: Weekly or Monthly" default:"Weekly" choices:"Weekly|Monthly"`
 }
 
 func (s *MomentumDrivenEarningsPrediction) Name() string {
@@ -59,8 +59,8 @@ func (s *MomentumDrivenEarningsPrediction) Describe() engine.StrategyDescription
 		ShortCode:   "mdep",
 		Description: description,
 		Source:      "",
-		Version:     "1.0.1",
-		VersionDate: time.Date(2026, 7, 14, 0, 0, 0, 0, time.UTC),
+		Version:     "1.1.0",
+		VersionDate: time.Date(2026, 12, 2, 0, 0, 0, 0, time.UTC),
 		Schedule:    schedule,
 		Benchmark:   "SPY",
 	}
